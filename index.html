@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyAI – Learn Smarter, Not Harder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#home" class="nav-logo" onclick="showPage('home')">
+      <span class="logo-icon">✦</span> StudyAI
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" onclick="showPage('home')" class="nav-link active" data-page="home">Home</a></li>
+      <li><a href="#" onclick="showPage('product')" class="nav-link" data-page="product">Product</a></li>
+      <li><a href="#" onclick="showPage('pricing')" class="nav-link" data-page="pricing">Pricing</a></li>
+      <li><a href="#" onclick="showPage('about')" class="nav-link" data-page="about">About</a></li>
+      <li><a href="#" onclick="showPage('contact')" class="nav-link" data-page="contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme" title="Toggle dark mode">
+        <span class="theme-icon">🌙</span>
+      </button>
+      <a href="#" class="btn btn-ghost" onclick="showPage('pricing')">Log in</a>
+      <a href="#" class="btn btn-primary" onclick="showPage('pricing')">Get Started Free</a>
+    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- AI CHAT WIDGET -->
+<div class="chat-widget" id="chatWidget">
+  <div class="chat-bubble" onclick="toggleChat()">
+    <span class="chat-icon">🤖</span>
+    <span class="chat-pulse"></span>
+  </div>
+  <div class="chat-panel" id="chatPanel">
+    <div class="chat-header">
+      <div class="chat-avatar">✦</div>
+      <div>
+        <div class="chat-name">StudyAI Assistant</div>
+        <div class="chat-status">● Online</div>
+      </div>
+      <button onclick="toggleChat()" class="chat-close">✕</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg bot">👋 Hi! I'm your AI study buddy. Ask me anything about your notes, exams, or concepts!</div>
+    </div>
+    <div class="chat-input-row">
+      <button class="voice-btn" title="Voice input">🎤</button>
+      <input type="text" id="chatInput" placeholder="Ask me anything..." onkeydown="if(event.key==='Enter')sendChat()" />
+      <button onclick="sendChat()" class="send-btn">➤</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== HOME PAGE ==================== -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="blob blob1"></div>
+      <div class="blob blob2"></div>
+      <div class="grid-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">🚀 AI-Powered Learning Platform</div>
+      <h1 class="hero-title">
+        Study <span class="gradient-text">Smarter</span>,<br/>
+        Score <span class="gradient-text">Higher</span>
+      </h1>
+      <p class="hero-sub">Transform your notes into summaries, quizzes, and study plans instantly. Join 10,000+ students who study 3× faster with StudyAI.</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary btn-lg" onclick="showPage('pricing')">
+          <span>Get Started Free</span> <span class="btn-arrow">→</span>
+        </button>
+        <button class="btn btn-outline btn-lg" onclick="openDemo()">
+          <span class="play-icon">▶</span> Try Demo
+        </button>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-avatars">
+          <img src="https://i.pravatar.cc/32?img=1" alt="user"/>
+          <img src="https://i.pravatar.cc/32?img=2" alt="user"/>
+          <img src="https://i.pravatar.cc/32?img=3" alt="user"/>
+          <img src="https://i.pravatar.cc/32?img=4" alt="user"/>
+        </div>
+        <span>Trusted by <strong>10,000+</strong> students across India</span>
+      </div>
+    </div>
+
+    <!-- DEMO PREVIEW -->
+    <div class="hero-demo">
+      <div class="demo-window">
+        <div class="demo-titlebar">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="demo-title">StudyAI — Notes Summarizer</span>
+        </div>
+        <div class="demo-body">
+          <div class="demo-input">
+            <div class="demo-label">📄 Your Notes</div>
+            <div class="demo-text typing-text">Photosynthesis is the process by which plants use sunlight, water and carbon dioxide to produce oxygen and energy in the form of glucose. The light-dependent reactions take place in the thylakoid membrane...</div>
+          </div>
+          <div class="demo-arrow-row"><div class="demo-arrow-anim">⚡ AI Processing...</div></div>
+          <div class="demo-output">
+            <div class="demo-label">✨ AI Summary</div>
+            <div class="demo-summary">
+              <div class="summary-point">🌱 Plants convert sunlight + H₂O + CO₂ → Glucose + O₂</div>
+              <div class="summary-point">⚡ Light reactions occur in thylakoid membrane</div>
+              <div class="summary-point">🔬 Dark reactions occur in stroma (Calvin Cycle)</div>
+            </div>
+            <div class="demo-quiz-gen">
+              <button class="mini-btn">Generate Quiz →</button>
+              <button class="mini-btn">Study Plan →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number" data-target="10000">0</div>
+          <div class="stat-label">Active Students</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="500000">0</div>
+          <div class="stat-label">Notes Summarized</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="98">0</div>
+          <div class="stat-label">% Satisfaction Rate</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="3">0</div>
+          <div class="stat-label">× Faster Learning</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features-section" id="features">
+    <div class="container">
+      <div class="section-label">FEATURES</div>
+      <h2 class="section-title">Everything You Need to Ace Your Exams</h2>
+      <p class="section-sub">Powerful AI tools designed for students who want results, not just resources.</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon-wrap" style="--ic:#6366f1">📝</div>
+          <h3>Notes Summarizer</h3>
+          <p>Paste any lengthy notes and get crisp, structured summaries in seconds. Save hours of manual reading.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap" style="--ic:#8b5cf6">🧠</div>
+          <h3>AI Question Generator</h3>
+          <p>Auto-generate MCQs, short answers, and essay-type questions from any topic or uploaded PDF.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap" style="--ic:#a855f7">🎯</div>
+          <h3>Quiz Mode</h3>
+          <p>Test yourself with adaptive quizzes. Track scores, review mistakes, and boost retention by 60%.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap" style="--ic:#ec4899">💬</div>
+          <h3>Doubt Solver</h3>
+          <p>Ask any concept question and get instant, detailed explanations with examples and diagrams.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap" style="--ic:#06b6d4">📅</div>
+          <h3>Study Planner</h3>
+          <p>AI builds a personalized study schedule based on your exam dates, syllabus, and daily availability.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap" style="--ic:#10b981">📊</div>
+          <h3>Progress Tracker</h3>
+          <p>Visualize your learning journey with detailed analytics, streak tracking, and performance reports.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section">
+    <div class="container">
+      <div class="section-label">HOW IT WORKS</div>
+      <h2 class="section-title">From Notes to Mastery in 3 Steps</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div class="step-icon">📤</div>
+          <h3>Upload Your Notes</h3>
+          <p>Paste text, upload a PDF, or type your notes directly. Supports all formats and subjects.</p>
+        </div>
+        <div class="step-connector"><div class="connector-line"></div></div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div class="step-icon">⚡</div>
+          <h3>AI Does the Work</h3>
+          <p>Our engine analyzes, summarizes, and generates questions — all in under 10 seconds.</p>
+        </div>
+        <div class="step-connector"><div class="connector-line"></div></div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div class="step-icon">🏆</div>
+          <h3>Study & Succeed</h3>
+          <p>Use quizzes, summaries, and your planner to study smart and ace every exam.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD PREVIEW -->
+  <section class="dashboard-section">
+    <div class="container">
+      <div class="section-label">DASHBOARD</div>
+      <h2 class="section-title">Your Personal Learning Hub</h2>
+      <div class="dashboard-preview">
+        <div class="db-sidebar">
+          <div class="db-logo">✦ StudyAI</div>
+          <div class="db-nav">
+            <div class="db-item active">📊 Dashboard</div>
+            <div class="db-item">📝 My Notes</div>
+            <div class="db-item">🎯 Quizzes</div>
+            <div class="db-item">📅 Planner</div>
+            <div class="db-item">📈 Progress</div>
+          </div>
+        </div>
+        <div class="db-main">
+          <div class="db-header">
+            <div>
+              <div class="db-greeting">Good morning, Arjun! 👋</div>
+              <div class="db-date">Wednesday, March 25 — 3 tasks due today</div>
+            </div>
+            <div class="db-streak">🔥 12-day streak</div>
+          </div>
+          <div class="db-cards">
+            <div class="db-card">
+              <div class="db-card-label">Notes Summarized</div>
+              <div class="db-card-val">47</div>
+              <div class="db-card-bar"><div class="db-bar-fill" style="width:78%"></div></div>
+            </div>
+            <div class="db-card">
+              <div class="db-card-label">Quiz Score Avg</div>
+              <div class="db-card-val">82%</div>
+              <div class="db-bar-fill" style="width:82%;height:4px;border-radius:2px;background:var(--accent);margin-top:8px"></div>
+            </div>
+            <div class="db-card">
+              <div class="db-card-label">Study Hours</div>
+              <div class="db-card-val">126h</div>
+              <div class="db-bar-fill" style="width:63%;height:4px;border-radius:2px;background:#10b981;margin-top:8px"></div>
+            </div>
+          </div>
+          <div class="db-upcoming">
+            <div class="db-upcoming-title">Today's Plan</div>
+            <div class="db-task done">✅ Summarize Biology Ch. 5</div>
+            <div class="db-task">🎯 Quiz: Photosynthesis (20 Qs)</div>
+            <div class="db-task">📖 Revise Physics Formulas</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="section-label">TESTIMONIALS</div>
+      <h2 class="section-title">Students Love StudyAI</h2>
+      <div class="testi-grid">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>"I went from 62% to 88% in my finals after using StudyAI for just 3 weeks. The quiz mode is absolutely game-changing."</p>
+          <div class="testi-author">
+            <img src="https://i.pravatar.cc/40?img=5" alt="Priya"/>
+            <div>
+              <div class="testi-name">Priya Sharma</div>
+              <div class="testi-role">JEE Aspirant, Delhi</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card featured">
+          <div class="testi-badge">Most Popular</div>
+          <div class="testi-stars">★★★★★</div>
+          <p>"The notes summarizer saved me SO much time during revision. What used to take 4 hours now takes 30 minutes. Insane value!"</p>
+          <div class="testi-author">
+            <img src="https://i.pravatar.cc/40?img=8" alt="Rahul"/>
+            <div>
+              <div class="testi-name">Rahul Mehta</div>
+              <div class="testi-role">NEET Student, Mumbai</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>"The study planner is like having a personal tutor. It knows exactly what I need to cover and when. My anxiety is gone!"</p>
+          <div class="testi-author">
+            <img src="https://i.pravatar.cc/40?img=9" alt="Ananya"/>
+            <div>
+              <div class="testi-name">Ananya Nair</div>
+              <div class="testi-role">Engineering, Bangalore</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner">
+    <div class="cta-banner-bg">
+      <div class="blob blob3"></div>
+    </div>
+    <div class="container cta-content">
+      <h2>Ready to Transform Your Study Game?</h2>
+      <p>Join thousands of students already studying smarter. Free forever. No credit card required.</p>
+      <div class="cta-buttons">
+        <button class="btn btn-white btn-lg" onclick="showPage('pricing')">Start for Free →</button>
+        <button class="btn btn-outline-white btn-lg" onclick="showPage('product')">See All Features</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">✦ StudyAI</div>
+        <p>AI-powered learning for the next generation of students. Study smart, not hard.</p>
+        <div class="social-links">
+          <a href="#" class="social-icon" title="Twitter">𝕏</a>
+          <a href="#" class="social-icon" title="Instagram">📸</a>
+          <a href="#" class="social-icon" title="LinkedIn">in</a>
+          <a href="#" class="social-icon" title="YouTube">▶</a>
+        </div>
+      </div>
+      <div class="footer-links-group">
+        <div class="footer-col">
+          <div class="footer-col-title">Product</div>
+          <a href="#" onclick="showPage('product')">Features</a>
+          <a href="#" onclick="showPage('pricing')">Pricing</a>
+          <a href="#">Changelog</a>
+          <a href="#">Roadmap</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Company</div>
+          <a href="#" onclick="showPage('about')">About Us</a>
+          <a href="#" onclick="showPage('contact')">Contact</a>
+          <a href="#">Blog</a>
+          <a href="#">Careers</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Legal</div>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">© 2025 StudyAI. Made with ❤️ for students in India.</div>
+    </div>
+  </footer>
+</div>
+
+<!-- ==================== PRODUCT PAGE ==================== -->
+<div id="page-product" class="page">
+  <section class="page-hero">
+    <div class="blob blob1"></div>
+    <div class="container">
+      <div class="section-label">PRODUCT</div>
+      <h1 class="page-hero-title">AI Tools Built for <span class="gradient-text">Real Students</span></h1>
+      <p class="page-hero-sub">Five powerful features. One unified platform. Endless academic success.</p>
+    </div>
+  </section>
+
+  <!-- FEATURE TABS -->
+  <section class="product-features">
+    <div class="container">
+      <div class="feature-tabs">
+        <button class="ftab active" onclick="switchFeature(0)">📝 Summarizer</button>
+        <button class="ftab" onclick="switchFeature(1)">🧠 Questions</button>
+        <button class="ftab" onclick="switchFeature(2)">🎯 Quiz Mode</button>
+        <button class="ftab" onclick="switchFeature(3)">💬 Doubt Solver</button>
+        <button class="ftab" onclick="switchFeature(4)">📅 Planner</button>
+      </div>
+
+      <div class="feature-panels">
+        <!-- Panel 0: Summarizer -->
+        <div class="fpanel active" id="fpanel-0">
+          <div class="fpanel-text">
+            <div class="fpanel-badge">Notes Summarizer</div>
+            <h2>Turn 50 Pages into 5 Bullet Points</h2>
+            <p>Our AI reads your notes, extracts key concepts, and generates clear, structured summaries. Paste text, upload PDFs, or even photos of handwritten notes.</p>
+            <ul class="fpanel-list">
+              <li>✓ Supports text, PDF, DOCX, images</li>
+              <li>✓ Multi-language support (Hindi + English)</li>
+              <li>✓ Export to PDF or copy instantly</li>
+              <li>✓ Hierarchical bullet formatting</li>
+            </ul>
+            <button class="btn btn-primary" onclick="showPage('pricing')">Try for Free →</button>
+          </div>
+          <div class="fpanel-mock">
+            <div class="mock-window">
+              <div class="mock-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span> Notes Summarizer</div>
+              <div class="mock-body">
+                <div class="mock-input-area">
+                  <div class="mock-label">Input Text</div>
+                  <div class="mock-content small">The French Revolution was a period of radical political and social transformation in France from 1789 to 1799 that fundamentally altered the course of French history...</div>
+                </div>
+                <div class="mock-processing">⚡ Summarizing... <span class="spinner"></span></div>
+                <div class="mock-output-area">
+                  <div class="mock-label">Summary</div>
+                  <div class="mock-bullets">
+                    <div>🔵 French Revolution: 1789–1799</div>
+                    <div>🔵 Radical political & social change</div>
+                    <div>🔵 Key causes: inequality, financial crisis</div>
+                    <div>🔵 Outcome: Republic, Napoleon's rise</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 1: Questions -->
+        <div class="fpanel" id="fpanel-1">
+          <div class="fpanel-text">
+            <div class="fpanel-badge">AI Question Generator</div>
+            <h2>Auto-Generate Exam-Ready Questions</h2>
+            <p>Input any topic or paste your notes and get MCQs, fill-in-the-blanks, and essay questions — all calibrated to your exam level.</p>
+            <ul class="fpanel-list">
+              <li>✓ MCQ, Short Answer, Essay types</li>
+              <li>✓ Difficulty levels: Easy → Hard</li>
+              <li>✓ NCERT, JEE, NEET, UPSC aligned</li>
+              <li>✓ Share or download question sets</li>
+            </ul>
+            <button class="btn btn-primary" onclick="showPage('pricing')">Try for Free →</button>
+          </div>
+          <div class="fpanel-mock">
+            <div class="mock-window">
+              <div class="mock-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span> Question Generator</div>
+              <div class="mock-body">
+                <div class="mock-q">Q1. What is the powerhouse of the cell?</div>
+                <div class="mock-options">
+                  <div class="mock-opt correct">A. Mitochondria ✓</div>
+                  <div class="mock-opt">B. Nucleus</div>
+                  <div class="mock-opt">C. Ribosome</div>
+                  <div class="mock-opt">D. Golgi Body</div>
+                </div>
+                <div class="mock-q mt">Q2. The process of photosynthesis uses ____ energy.</div>
+                <div class="mock-options">
+                  <div class="mock-opt correct">Solar / Light ✓</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Quiz Mode -->
+        <div class="fpanel" id="fpanel-2">
+          <div class="fpanel-text">
+            <div class="fpanel-badge">Quiz Mode</div>
+            <h2>Test Yourself, Track Your Mastery</h2>
+            <p>Adaptive quizzes that get harder as you improve. Instant feedback, detailed explanations, and performance analytics.</p>
+            <ul class="fpanel-list">
+              <li>✓ Timed & untimed modes</li>
+              <li>✓ Adaptive difficulty AI</li>
+              <li>✓ Score history & improvement graph</li>
+              <li>✓ Compete with friends</li>
+            </ul>
+            <button class="btn btn-primary" onclick="showPage('pricing')">Try for Free →</button>
+          </div>
+          <div class="fpanel-mock">
+            <div class="mock-window">
+              <div class="mock-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span> Quiz Mode</div>
+              <div class="mock-body">
+                <div class="quiz-progress-row">
+                  <span>Question 3/10</span>
+                  <span class="quiz-timer">⏱ 1:42</span>
+                </div>
+                <div class="quiz-bar"><div style="width:30%;height:4px;background:var(--primary);border-radius:2px"></div></div>
+                <div class="mock-q mt">Which gas is produced during photosynthesis?</div>
+                <div class="mock-options">
+                  <div class="mock-opt">A. Carbon Dioxide</div>
+                  <div class="mock-opt selected">B. Oxygen</div>
+                  <div class="mock-opt">C. Nitrogen</div>
+                  <div class="mock-opt">D. Hydrogen</div>
+                </div>
+                <button class="btn btn-primary mt" style="width:100%">Submit Answer →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3: Doubt Solver -->
+        <div class="fpanel" id="fpanel-3">
+          <div class="fpanel-text">
+            <div class="fpanel-badge">Doubt Solver</div>
+            <h2>Instant Answers to Any Question</h2>
+            <p>Type any concept question in plain English or Hindi and get a detailed, accurate answer with examples, formulas, and step-by-step solutions.</p>
+            <ul class="fpanel-list">
+              <li>✓ Math step-by-step solver</li>
+              <li>✓ Concept explainer with visuals</li>
+              <li>✓ Formula sheets & shortcuts</li>
+              <li>✓ Works for all subjects</li>
+            </ul>
+            <button class="btn btn-primary" onclick="showPage('pricing')">Try for Free →</button>
+          </div>
+          <div class="fpanel-mock">
+            <div class="mock-window">
+              <div class="mock-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span> Doubt Solver</div>
+              <div class="mock-body">
+                <div class="doubt-q">🧑 What is Newton's Second Law of Motion?</div>
+                <div class="doubt-a">🤖 Newton's 2nd Law states that Force = Mass × Acceleration (F = ma). This means the acceleration of an object is directly proportional to the net force applied and inversely proportional to its mass.<br/><br/><strong>Example:</strong> If you apply 10N to a 2kg object → a = 10/2 = 5 m/s²</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 4: Planner -->
+        <div class="fpanel" id="fpanel-4">
+          <div class="fpanel-text">
+            <div class="fpanel-badge">Study Planner</div>
+            <h2>Your Personal AI Study Coach</h2>
+            <p>Enter your exam date and syllabus. Our AI builds a day-by-day study schedule that adapts to your progress and learning speed.</p>
+            <ul class="fpanel-list">
+              <li>✓ Auto-generated daily plans</li>
+              <li>✓ Adaptive re-scheduling</li>
+              <li>✓ Break reminders & Pomodoro</li>
+              <li>✓ Syncs with Google Calendar</li>
+            </ul>
+            <button class="btn btn-primary" onclick="showPage('pricing')">Try for Free →</button>
+          </div>
+          <div class="fpanel-mock">
+            <div class="mock-window">
+              <div class="mock-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span> Study Planner</div>
+              <div class="mock-body">
+                <div class="planner-header">📅 March 2025 — JEE Prep</div>
+                <div class="planner-days">
+                  <div class="plan-day done">Mon<br/>Physics</div>
+                  <div class="plan-day done">Tue<br/>Chemistry</div>
+                  <div class="plan-day today">Wed<br/>Maths</div>
+                  <div class="plan-day">Thu<br/>Physics</div>
+                  <div class="plan-day">Fri<br/>Revision</div>
+                  <div class="plan-day weekend">Sat<br/>Mock Test</div>
+                  <div class="plan-day weekend">Sun<br/>Rest 🛌</div>
+                </div>
+                <div class="planner-footer">Next: Calculus — Integration (2hrs)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- USE CASES -->
+  <section class="use-cases">
+    <div class="container">
+      <div class="section-label">USE CASES</div>
+      <h2 class="section-title">Built for Every Student's Journey</h2>
+      <div class="use-grid">
+        <div class="use-card">
+          <div class="use-icon">🏫</div>
+          <h3>Exam Preparation</h3>
+          <p>JEE, NEET, UPSC, Boards — StudyAI knows every pattern and helps you master it systematically.</p>
+        </div>
+        <div class="use-card">
+          <div class="use-icon">🔁</div>
+          <h3>Last-Minute Revision</h3>
+          <p>Night before exams? Get instant summaries of entire chapters in minutes, not hours.</p>
+        </div>
+        <div class="use-card">
+          <div class="use-icon">📚</div>
+          <h3>Assignment Help</h3>
+          <p>Understand complex topics quickly and get structured explanations to write better answers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH SPECS -->
+  <section class="tech-specs">
+    <div class="container">
+      <div class="section-label">TECHNOLOGY</div>
+      <h2 class="section-title">Powered by Cutting-Edge AI</h2>
+      <div class="specs-grid">
+        <div class="spec-card">
+          <div class="spec-icon">🤖</div>
+          <h3>AI-Powered Engine</h3>
+          <p>Built on advanced large language models fine-tuned specifically for academic content and Indian curricula.</p>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">☁️</div>
+          <h3>Cloud-Based System</h3>
+          <p>Access your notes, quizzes, and plans from anywhere. 99.9% uptime with auto-save and sync.</p>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">📱</div>
+          <h3>Cross-Platform</h3>
+          <p>Works seamlessly on mobile, tablet, and desktop. Native apps coming soon for iOS and Android.</p>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">🔒</div>
+          <h3>Privacy First</h3>
+          <p>Your notes are encrypted and never used to train AI models. GDPR compliant. Your data, your control.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">✦ StudyAI</div>
+        <p>AI-powered learning for the next generation of students.</p>
+        <div class="social-links">
+          <a href="#" class="social-icon">𝕏</a>
+          <a href="#" class="social-icon">📸</a>
+          <a href="#" class="social-icon">in</a>
+        </div>
+      </div>
+      <div class="footer-links-group">
+        <div class="footer-col">
+          <div class="footer-col-title">Navigate</div>
+          <a href="#" onclick="showPage('home')">Home</a>
+          <a href="#" onclick="showPage('pricing')">Pricing</a>
+          <a href="#" onclick="showPage('about')">About</a>
+          <a href="#" onclick="showPage('contact')">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom"><div class="container">© 2025 StudyAI. All rights reserved.</div></div>
+  </footer>
+</div>
+
+<!-- ==================== PRICING PAGE ==================== -->
+<div id="page-pricing" class="page">
+  <section class="page-hero">
+    <div class="blob blob2"></div>
+    <div class="container">
+      <div class="section-label">PRICING</div>
+      <h1 class="page-hero-title">Simple, <span class="gradient-text">Transparent</span> Pricing</h1>
+      <p class="page-hero-sub">Start free. Upgrade when you're ready. Cancel anytime.</p>
+      <div class="billing-toggle">
+        <span id="tgl-monthly" class="tgl-label active">Monthly</span>
+        <div class="toggle-switch" onclick="toggleBilling()">
+          <div class="toggle-knob" id="toggleKnob"></div>
+        </div>
+        <span id="tgl-yearly" class="tgl-label">Yearly <span class="save-badge">Save 20%</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing-section">
+    <div class="container">
+      <div class="pricing-grid">
+        <!-- Free -->
+        <div class="pricing-card">
+          <div class="plan-name">Free</div>
+          <div class="plan-price">
+            <span class="price-symbol">₹</span>
+            <span class="price-amount" id="price-free">0</span>
+            <span class="price-period">/month</span>
+          </div>
+          <div class="plan-desc">Perfect for getting started</div>
+          <ul class="plan-features">
+            <li class="feat-yes">✓ 10 note summaries/month</li>
+            <li class="feat-yes">✓ 20 AI-generated questions</li>
+            <li class="feat-yes">✓ Basic quiz mode</li>
+            <li class="feat-yes">✓ Doubt solver (5 queries/day)</li>
+            <li class="feat-no">✗ Study planner</li>
+            <li class="feat-no">✗ Progress analytics</li>
+            <li class="feat-no">✗ PDF upload</li>
+            <li class="feat-no">✗ Priority support</li>
+          </ul>
+          <button class="btn btn-outline plan-btn" onclick="showPage('contact')">Get Started Free</button>
+        </div>
+
+        <!-- Pro (Recommended) -->
+        <div class="pricing-card recommended">
+          <div class="recommended-badge">⭐ Most Popular</div>
+          <div class="plan-name">Pro</div>
+          <div class="plan-price">
+            <span class="price-symbol">₹</span>
+            <span class="price-amount" id="price-pro">199</span>
+            <span class="price-period">/month</span>
+          </div>
+          <div class="plan-desc">For serious exam aspirants</div>
+          <ul class="plan-features">
+            <li class="feat-yes">✓ Unlimited summaries</li>
+            <li class="feat-yes">✓ Unlimited question generation</li>
+            <li class="feat-yes">✓ Advanced quiz with analytics</li>
+            <li class="feat-yes">✓ Unlimited doubt solver</li>
+            <li class="feat-yes">✓ AI Study planner</li>
+            <li class="feat-yes">✓ PDF & image upload</li>
+            <li class="feat-yes">✓ Progress dashboard</li>
+            <li class="feat-no">✗ Priority support</li>
+          </ul>
+          <button class="btn btn-primary plan-btn" onclick="showPage('contact')">Upgrade Now →</button>
+        </div>
+
+        <!-- Premium -->
+        <div class="pricing-card premium">
+          <div class="plan-name">Premium</div>
+          <div class="plan-price">
+            <span class="price-symbol">₹</span>
+            <span class="price-amount" id="price-premium">399</span>
+            <span class="price-period">/month</span>
+          </div>
+          <div class="plan-desc">For top performers & groups</div>
+          <ul class="plan-features">
+            <li class="feat-yes">✓ Everything in Pro</li>
+            <li class="feat-yes">✓ Priority AI responses</li>
+            <li class="feat-yes">✓ 1-on-1 AI tutoring sessions</li>
+            <li class="feat-yes">✓ Group study rooms</li>
+            <li class="feat-yes">✓ Custom exam templates</li>
+            <li class="feat-yes">✓ Offline mode</li>
+            <li class="feat-yes">✓ 24/7 priority support</li>
+            <li class="feat-yes">✓ Early access to new features</li>
+          </ul>
+          <button class="btn btn-primary plan-btn premium-btn" onclick="showPage('contact')">Upgrade Now →</button>
+        </div>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="comparison-section">
+        <h2 class="section-title">Full Feature Comparison</h2>
+        <div class="comparison-table-wrap">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Free</th>
+                <th class="highlight-col">Pro</th>
+                <th>Premium</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Note Summaries</td><td>10/mo</td><td class="highlight-col">Unlimited</td><td>Unlimited</td></tr>
+              <tr><td>AI Questions</td><td>20/mo</td><td class="highlight-col">Unlimited</td><td>Unlimited</td></tr>
+              <tr><td>Quiz Mode</td><td>Basic</td><td class="highlight-col">Advanced</td><td>Advanced+</td></tr>
+              <tr><td>Doubt Solver</td><td>5/day</td><td class="highlight-col">Unlimited</td><td>Unlimited</td></tr>
+              <tr><td>Study Planner</td><td>✗</td><td class="highlight-col">✓</td><td>✓</td></tr>
+              <tr><td>PDF Upload</td><td>✗</td><td class="highlight-col">✓</td><td>✓</td></tr>
+              <tr><td>Analytics</td><td>✗</td><td class="highlight-col">✓</td><td>✓</td></tr>
+              <tr><td>Group Study</td><td>✗</td><td class="highlight-col">✗</td><td>✓</td></tr>
+              <tr><td>AI Tutoring</td><td>✗</td><td class="highlight-col">✗</td><td>✓</td></tr>
+              <tr><td>Priority Support</td><td>✗</td><td class="highlight-col">✗</td><td>✓</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand"><div class="footer-logo">✦ StudyAI</div><p>Simple pricing. Powerful features.</p></div>
+      <div class="footer-links-group">
+        <div class="footer-col">
+          <div class="footer-col-title">Navigate</div>
+          <a href="#" onclick="showPage('home')">Home</a>
+          <a href="#" onclick="showPage('product')">Product</a>
+          <a href="#" onclick="showPage('about')">About</a>
+          <a href="#" onclick="showPage('contact')">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom"><div class="container">© 2025 StudyAI. All rights reserved.</div></div>
+  </footer>
+</div>
+
+<!-- ==================== ABOUT PAGE ==================== -->
+<div id="page-about" class="page">
+  <section class="page-hero">
+    <div class="blob blob1"></div>
+    <div class="container">
+      <div class="section-label">ABOUT US</div>
+      <h1 class="page-hero-title">Built by Students,<br/><span class="gradient-text">for Students</span></h1>
+      <p class="page-hero-sub">We've been there — overwhelmed, underprepared, and running out of time. So we built the tool we wished existed.</p>
+    </div>
+  </section>
+
+  <!-- VISION MISSION -->
+  <section class="vm-section">
+    <div class="container">
+      <div class="vm-grid">
+        <div class="vm-card">
+          <div class="vm-icon">🔭</div>
+          <h3>Our Vision</h3>
+          <p>To make quality education accessible to every student in India through the power of AI — regardless of location, background, or budget.</p>
+        </div>
+        <div class="vm-card accent">
+          <div class="vm-icon">🎯</div>
+          <h3>Our Mission</h3>
+          <p>To reduce study time by 50% and improve academic outcomes for 1 million students by 2026, through intelligent, personalized learning tools.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY TIMELINE -->
+  <section class="story-section">
+    <div class="container">
+      <div class="section-label">OUR STORY</div>
+      <h2 class="section-title">From a Dorm Room to 10,000 Students</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2022</div>
+          <div class="timeline-content">
+            <h4>The Problem</h4>
+            <p>Three engineering students in Pune realized they were spending more time organizing notes than actually studying. The idea for StudyAI was born.</p>
+          </div>
+        </div>
+        <div class="timeline-item right">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2023</div>
+          <div class="timeline-content">
+            <h4>First Prototype</h4>
+            <p>Built the first notes summarizer in 48 hours at a hackathon. Won 1st place and got our first 100 beta users the same weekend.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2024</div>
+          <div class="timeline-content">
+            <h4>Product Launch</h4>
+            <p>Launched StudyAI v1.0 with all 5 core features. Reached 5,000 students within the first 3 months and raised seed funding.</p>
+          </div>
+        </div>
+        <div class="timeline-item right">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2025</div>
+          <div class="timeline-content">
+            <h4>10,000+ Students</h4>
+            <p>Growing fast across India. Launching mobile apps, expanding to 8 regional languages, and partnering with coaching institutes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="team-section">
+    <div class="container">
+      <div class="section-label">THE TEAM</div>
+      <h2 class="section-title">The Minds Behind StudyAI</h2>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">AK</div>
+          <h3>Arjun Kumar</h3>
+          <div class="team-role">Co-founder & CEO</div>
+          <p>Ex-JEE AIR 127. Dropped out of IIT to build the study tool he wished existed during his prep.</p>
+          <div class="team-social"><a href="#">in</a> <a href="#">𝕏</a></div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar" style="background:linear-gradient(135deg,#ec4899,#a855f7)">PS</div>
+          <h3>Priya Singh</h3>
+          <div class="team-role">Co-founder & CTO</div>
+          <p>IIT Bombay CS grad. ML engineer with 3 years at Google. Architected all AI models powering StudyAI.</p>
+          <div class="team-social"><a href="#">in</a> <a href="#">🐙</a></div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar" style="background:linear-gradient(135deg,#06b6d4,#6366f1)">RM</div>
+          <h3>Rohan Mehta</h3>
+          <div class="team-role">Head of Product</div>
+          <p>UX obsessive and NEET topper. Ensures every pixel and interaction is designed with students in mind.</p>
+          <div class="team-social"><a href="#">in</a> <a href="#">𝕏</a></div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar" style="background:linear-gradient(135deg,#10b981,#06b6d4)">AN</div>
+          <h3>Ananya Nair</h3>
+          <div class="team-role">Head of Growth</div>
+          <p>Former ed-tech marketer who scaled two startups to 100K users. Leads community and partnerships.</p>
+          <div class="team-social"><a href="#">in</a> <a href="#">📸</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand"><div class="footer-logo">✦ StudyAI</div><p>Student-first, always.</p></div>
+      <div class="footer-links-group">
+        <div class="footer-col">
+          <div class="footer-col-title">Navigate</div>
+          <a href="#" onclick="showPage('home')">Home</a>
+          <a href="#" onclick="showPage('product')">Product</a>
+          <a href="#" onclick="showPage('pricing')">Pricing</a>
+          <a href="#" onclick="showPage('contact')">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom"><div class="container">© 2025 StudyAI. All rights reserved.</div></div>
+  </footer>
+</div>
+
+<!-- ==================== CONTACT PAGE ==================== -->
+<div id="page-contact" class="page">
+  <section class="page-hero">
+    <div class="blob blob2"></div>
+    <div class="container">
+      <div class="section-label">CONTACT</div>
+      <h1 class="page-hero-title">Get in <span class="gradient-text">Touch</span></h1>
+      <p class="page-hero-sub">Have a question? We typically reply within 2 hours.</p>
+    </div>
+  </section>
+
+  <section class="contact-section">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <h2>Let's Talk</h2>
+        <p>Whether you have questions about features, pricing, or want to partner with us — we'd love to hear from you.</p>
+        <div class="contact-detail">
+          <span class="contact-icon">📧</span>
+          <div>
+            <div class="contact-label">Email</div>
+            <div>hello@studyai.in</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <span class="contact-icon">📞</span>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div>+91 98765 43210</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <span class="contact-icon">📍</span>
+          <div>
+            <div class="contact-label">Location</div>
+            <div>Pune, Maharashtra, India</div>
+          </div>
+        </div>
+        <div class="contact-socials">
+          <div class="contact-label">Follow Us</div>
+          <div class="social-links mt8">
+            <a href="#" class="social-icon">𝕏</a>
+            <a href="#" class="social-icon">📸</a>
+            <a href="#" class="social-icon">in</a>
+            <a href="#" class="social-icon">▶</a>
+          </div>
+        </div>
+        <div class="map-placeholder">
+          <div class="map-pin">📍 Pune, India</div>
+          <div class="map-grid"></div>
+        </div>
+      </div>
+
+      <div class="contact-form-card">
+        <div id="formSuccess" class="form-success hidden">
+          <div class="success-icon">✅</div>
+          <h3>Message Sent!</h3>
+          <p>We'll get back to you within 2 hours. Check your email!</p>
+          <button class="btn btn-primary" onclick="resetForm()">Send Another</button>
+        </div>
+        <form id="contactForm" onsubmit="submitForm(event)" class="contact-form" novalidate>
+          <h3>Send us a Message</h3>
+          <div class="form-group">
+            <label for="fname">Full Name *</label>
+            <input type="text" id="fname" placeholder="Arjun Kumar" />
+            <div class="form-error" id="err-fname"></div>
+          </div>
+          <div class="form-group">
+            <label for="femail">Email Address *</label>
+            <input type="email" id="femail" placeholder="arjun@email.com" />
+            <div class="form-error" id="err-femail"></div>
+          </div>
+          <div class="form-group">
+            <label for="fsubject">Subject</label>
+            <select id="fsubject">
+              <option value="">Select a topic...</option>
+              <option>General Inquiry</option>
+              <option>Technical Support</option>
+              <option>Billing & Pricing</option>
+              <option>Partnership</option>
+              <option>Feature Request</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="fmessage">Message *</label>
+            <textarea id="fmessage" rows="5" placeholder="Tell us how we can help..."></textarea>
+            <div class="form-error" id="err-fmessage"></div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">
+            Send Message →
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand"><div class="footer-logo">✦ StudyAI</div><p>Always here to help students succeed.</p></div>
+      <div class="footer-links-group">
+        <div class="footer-col">
+          <div class="footer-col-title">Navigate</div>
+          <a href="#" onclick="showPage('home')">Home</a>
+          <a href="#" onclick="showPage('product')">Product</a>
+          <a href="#" onclick="showPage('pricing')">Pricing</a>
+          <a href="#" onclick="showPage('about')">About</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom"><div class="container">© 2025 StudyAI. All rights reserved.</div></div>
+  </footer>
+</div>
+
+<!-- DEMO MODAL -->
+<div class="modal-overlay" id="demoModal" onclick="closeDemo()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeDemo()">✕</button>
+    <h2>🎯 Try StudyAI — Live Demo</h2>
+    <p>Paste any text below and our AI will summarize it instantly.</p>
+    <textarea id="demoInput" rows="5" placeholder="Paste any notes, paragraphs or text here...">The mitochondria are membrane-bound organelles found in the cytoplasm of eukaryotic cells. They are often called the powerhouse of the cell because they generate most of the cell's supply of ATP, used as a source of chemical energy. A mitochondrion contains outer and inner membranes composed of phospholipid bilayers and proteins.</textarea>
+    <button class="btn btn-primary" onclick="runDemo()" style="width:100%;justify-content:center;margin-top:12px">⚡ Generate Summary</button>
+    <div id="demoResult" class="demo-result hidden"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
